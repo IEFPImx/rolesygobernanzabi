@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guía Interactiva · 1.2 Roles y gobernanza BI · IEFPI</title>
+<meta name="description" content="Guía interactiva del Subtema 1.2 del Módulo 5 Unidad 1 del Diplomado 023-26 IEFPI: Roles y gobernanza de proyectos de Business Intelligence." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --azul: #1F4E79;
+  --azul-dk: #0F2A55;
+  --azul-deep: #081B3D;
+  --mid: #2E75B6;
+  --ltblue: #D5E3F0;
+  --cream: #EBF3FA;
+  --paper: #F4EEE2;
+  --paper-warm: #F8F2E4;
+  --green: #E2EFDA;
+  --green-dk: #385723;
+  --green-deep: #1F3D14;
+  --amber: #FFF2CC;
+  --amber-dk: #B5641E;
+  --amber-deep: #7A4310;
+  --red-bg: #FCE4DC;
+  --red-dk: #9C2B22;
+  --accent: #C8923D;
+  --accent-dk: #A06E1F;
+  --grey: #5F5E5A;
+  --border: #BDD0E0;
+  --purple: #5B4A8A;
+  --purple-bg: #ECE5F5;
+  --ink: #1A1B1E;
+  --ink-soft: #4A4D55;
+  --white: #FFFFFF;
+  --max-w: 1180px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(31, 78, 121, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(200, 146, 61, 0.04) 0%, transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(31, 78, 121, 0.03) 0%, transparent 55%),
+    #FAFAF7;
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* TOPBAR */
+.topbar {
+  background: linear-gradient(135deg, var(--azul-dk) 0%, var(--azul-deep) 100%);
+  color: var(--white);
+  padding: 14px 0;
+  border-bottom: 3px solid var(--accent);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px rgba(15, 42, 85, 0.15);
+}
+.topbar-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.topbar-brand { display: flex; align-items: center; gap: 14px; }
+.topbar-logo { height: 38px; width: auto; background: var(--white); padding: 4px 8px; border-radius: 4px; }
+.topbar-text { display: flex; flex-direction: column; line-height: 1.2; }
+.topbar-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.topbar-title { font-family: 'Inter Tight', sans-serif; font-size: 14px; font-weight: 600; color: var(--white); }
+.topbar-cta { display: flex; gap: 16px; font-size: 13px; }
+.topbar-cta a {
+  color: var(--ltblue);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+.topbar-cta a:hover { background: rgba(255, 255, 255, 0.1); color: var(--white); }
+.topbar-cta a.primary { background: var(--accent); color: var(--azul-dk); font-weight: 600; }
+.topbar-cta a.primary:hover { background: #D9A655; color: var(--azul-deep); }
+
+/* HERO */
+.hero {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 80px 32px 56px;
+  position: relative;
+}
+.hero::before {
+  content: "1.2";
+  position: absolute;
+  top: 40px;
+  right: 32px;
+  font-family: 'Fraunces', serif;
+  font-size: 280px;
+  font-weight: 300;
+  color: var(--azul-dk);
+  opacity: 0.04;
+  line-height: 1;
+  pointer-events: none;
+  letter-spacing: -0.05em;
+}
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--accent-dk);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hero-eyebrow::after { content: ""; flex: 0 0 80px; height: 1px; background: var(--accent); }
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--azul-dk);
+  margin-bottom: 28px;
+  max-width: 920px;
+}
+.hero-title em { font-style: italic; font-weight: 400; color: var(--accent-dk); }
+.hero-lead {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 760px;
+  letter-spacing: -0.005em;
+}
+.hero-meta {
+  display: flex;
+  gap: 32px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.hero-meta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.hero-meta-value { font-family: 'Inter Tight', sans-serif; font-size: 15px; font-weight: 600; color: var(--azul-dk); }
+
+/* LAYOUT */
+.main {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 32px 80px;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.sidenav { position: sticky; top: 100px; padding-top: 32px; }
+.sidenav-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--accent-dk);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.sidenav-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.sidenav-list a {
+  display: block;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-left: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+.sidenav-list a:hover { color: var(--azul-dk); border-left-color: var(--accent); background: rgba(200, 146, 61, 0.05); }
+.sidenav-list a.active { color: var(--azul-dk); border-left-color: var(--azul-dk); font-weight: 600; }
+@media (max-width: 900px) {
+  .main { grid-template-columns: 1fr; }
+  .sidenav { display: none; }
+}
+
+.section { margin-bottom: 80px; scroll-margin-top: 100px; }
+.section-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--accent-dk);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-eyebrow::before { content: ""; display: inline-block; width: 28px; height: 1px; background: var(--accent); }
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--azul-dk);
+  margin-bottom: 12px;
+}
+.section-lead {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(17px, 1.8vw, 20px);
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 720px;
+  margin-bottom: 32px;
+  letter-spacing: -0.005em;
+}
+h3.subsection {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin-top: 40px;
+  margin-bottom: 14px;
+  letter-spacing: -0.015em;
+}
+h4.minor {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin-top: 24px;
+  margin-bottom: 10px;
+  letter-spacing: -0.005em;
+}
+p { margin-bottom: 16px; text-align: justify; hyphens: auto; }
+p strong { color: var(--azul-dk); font-weight: 600; }
+em.accent { color: var(--accent-dk); font-style: italic; font-weight: 500; }
+ul, ol { margin: 0 0 20px 24px; }
+ul li, ol li { margin-bottom: 8px; line-height: 1.6; }
+ul li::marker { color: var(--accent); }
+
+/* CAJAS SEMÁNTICAS */
+.callout, .concept, .note, .warn, .error {
+  padding: 22px 28px;
+  margin: 24px 0;
+  border-radius: 0 6px 6px 0;
+}
+.callout { background: var(--paper); border-left: 5px solid var(--accent); }
+.concept { background: var(--ltblue); border-left: 5px solid var(--azul); }
+.note { background: var(--green); border-left: 5px solid var(--green-dk); }
+.warn { background: var(--amber); border-left: 5px solid var(--amber-dk); }
+.error { background: var(--red-bg); border-left: 5px solid var(--red-dk); }
+.callout-title {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--azul-dk);
+  letter-spacing: 0.01em;
+  margin-bottom: 10px;
+}
+.concept .callout-title { color: var(--azul-deep); }
+.note .callout-title { color: var(--green-deep); }
+.warn .callout-title { color: var(--amber-deep); }
+.error .callout-title { color: var(--red-dk); }
+.callout p, .concept p, .note p, .warn p, .error p { margin-bottom: 10px; }
+.callout p:last-child, .concept p:last-child, .note p:last-child, .warn p:last-child, .error p:last-child { margin-bottom: 0; }
+
+/* TABLAS */
+.tbl-wrap { overflow-x: auto; margin: 24px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--white);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+thead th {
+  background: var(--azul-dk);
+  color: var(--white);
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+tbody td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tbody tr:nth-child(even) { background: var(--paper-warm); }
+tbody tr:last-child td { border-bottom: none; }
+td strong { color: var(--azul-dk); }
+td code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  background: var(--cream);
+  padding: 1px 6px;
+  border-radius: 3px;
+  color: var(--azul-deep);
+}
+
+/* BIG NUMBER */
+.bignum {
+  background: linear-gradient(135deg, var(--azul-dk) 0%, var(--azul-deep) 100%);
+  color: var(--white);
+  padding: 32px;
+  border-radius: 8px;
+  margin: 24px 0;
+  text-align: center;
+  border-left: 5px solid var(--accent);
+}
+.bignum-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.bignum-value { font-family: 'Fraunces', serif; font-size: 64px; font-weight: 600; color: var(--white); letter-spacing: -0.02em; line-height: 1; margin-bottom: 10px; }
+.bignum-context { font-family: 'Inter Tight', sans-serif; font-size: 14px; color: var(--ltblue); }
+
+/* ═══════════════════════════════════════════════════════════════
+   ROLES CARDS (4 roles principales)
+   ═══════════════════════════════════════════════════════════════ */
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 28px 0;
+}
+@media (max-width: 700px) { .roles-grid { grid-template-columns: 1fr; } }
+.role-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.role-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(200, 146, 61, 0.12); }
+.role-header {
+  padding: 16px 22px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.role-header.sponsor { background: linear-gradient(135deg, var(--azul-dk) 0%, var(--azul-deep) 100%); color: var(--white); }
+.role-header.analista { background: linear-gradient(135deg, var(--accent-dk) 0%, var(--accent) 100%); color: var(--azul-dk); }
+.role-header.dueno-datos { background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-dk) 100%); color: var(--white); }
+.role-header.usuario { background: linear-gradient(135deg, var(--purple) 0%, #4A3C73 100%); color: var(--white); }
+.role-icon-num {
+  background: rgba(255,255,255,0.15);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.role-header.analista .role-icon-num { background: rgba(15, 42, 85, 0.2); color: var(--azul-dk); }
+.role-name-block { display: flex; flex-direction: column; gap: 2px; }
+.role-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.role-name {
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.role-body { padding: 18px 22px 20px; }
+.role-section-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-dk);
+  font-weight: 700;
+  margin-top: 14px;
+  margin-bottom: 6px;
+}
+.role-section-title:first-child { margin-top: 0; }
+.role-text { font-size: 13.5px; line-height: 1.55; color: var(--ink); }
+.role-text strong { color: var(--azul-dk); }
+.role-meta-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--paper);
+  flex-wrap: wrap;
+}
+.role-meta-item { display: flex; flex-direction: column; gap: 2px; }
+.role-meta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.role-meta-value { font-size: 12.5px; color: var(--azul-dk); font-weight: 600; }
+
+/* ═══════════════════════════════════════════════════════════════
+   RACI EXPLAINER (4 letras)
+   ═══════════════════════════════════════════════════════════════ */
+.raci-letters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+@media (max-width: 700px) { .raci-letters { grid-template-columns: 1fr 1fr; } }
+.raci-letter-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 18px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+.raci-letter-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(200, 146, 61, 0.12); }
+.raci-letter-big {
+  font-family: 'Fraunces', serif;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 6px;
+  letter-spacing: -0.03em;
+}
+.raci-letter-card.r .raci-letter-big { color: var(--red-dk); }
+.raci-letter-card.a .raci-letter-big { color: var(--azul); }
+.raci-letter-card.c .raci-letter-big { color: var(--accent-dk); }
+.raci-letter-card.i .raci-letter-big { color: var(--green-dk); }
+.raci-letter-name {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--azul-dk);
+  margin-bottom: 6px;
+  letter-spacing: -0.005em;
+}
+.raci-letter-desc {
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MATRIZ RACI ESTÁTICA (ejemplo Brillaq)
+   ═══════════════════════════════════════════════════════════════ */
+.raci-matrix-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px;
+  margin: 24px 0;
+  overflow-x: auto;
+  box-shadow: 0 2px 8px rgba(15,42,85,0.05);
+}
+.raci-matrix-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-dk);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.raci-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 720px;
+}
+.raci-matrix thead th {
+  background: var(--azul-dk);
+  color: var(--white);
+  padding: 11px 8px;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.15);
+}
+.raci-matrix thead th:first-child { text-align: left; padding-left: 16px; }
+.raci-matrix thead th:last-child { border-right: none; }
+.raci-matrix tbody td {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.raci-matrix tbody td:first-child {
+  text-align: left;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  padding-left: 16px;
+}
+.raci-matrix tbody tr:nth-child(even) td { background: var(--paper-warm); }
+.raci-cell-r { background: var(--red-bg) !important; color: var(--red-dk); }
+.raci-cell-a { background: var(--ltblue) !important; color: var(--azul-dk); }
+.raci-cell-c { background: var(--paper) !important; color: var(--accent-dk); }
+.raci-cell-i { background: var(--green) !important; color: var(--green-deep); }
+
+/* ═══════════════════════════════════════════════════════════════
+   4 PILARES DE GOBERNANZA (acceso, calidad, actualización, versionado)
+   ═══════════════════════════════════════════════════════════════ */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 28px 0;
+}
+@media (max-width: 900px) { .pillars-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 500px) { .pillars-grid { grid-template-columns: 1fr; } }
+.pillar-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 18px;
+  border-top: 4px solid var(--accent);
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pillar-card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(15,42,85,0.10); }
+.pillar-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-dk);
+  font-weight: 700;
+}
+.pillar-name {
+  font-family: 'Fraunces', serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.pillar-question {
+  font-style: italic;
+  font-size: 13px;
+  color: var(--accent-dk);
+  border-left: 2px solid var(--accent);
+  padding-left: 10px;
+  margin: 4px 0;
+}
+.pillar-text { font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.pillar-text strong { color: var(--azul-dk); }
+
+/* ═══════════════════════════════════════════════════════════════
+   EJERCICIOS (mismo estilo del set)
+   ═══════════════════════════════════════════════════════════════ */
+.exercise {
+  background: var(--white);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  padding: 28px 32px;
+  margin: 32px 0;
+  position: relative;
+  box-shadow: 0 4px 24px rgba(200, 146, 61, 0.08);
+}
+.exercise::before {
+  content: "EJERCICIO";
+  position: absolute;
+  top: -12px;
+  left: 24px;
+  background: var(--accent);
+  color: var(--azul-dk);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  padding: 4px 14px;
+  border-radius: 3px;
+}
+.exercise-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--accent-dk);
+  letter-spacing: 0.16em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.exercise-title {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin-bottom: 14px;
+  letter-spacing: -0.015em;
+}
+.exercise-instructions {
+  background: var(--cream);
+  border-left: 3px solid var(--azul);
+  padding: 14px 18px;
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+.exercise-instructions strong { color: var(--azul-dk); }
+.exercise-actions { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+.btn {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: all 0.2s ease;
+}
+.btn-primary { background: var(--azul-dk); color: var(--white); }
+.btn-primary:hover { background: var(--azul-deep); transform: translateY(-1px); }
+.btn-secondary { background: var(--accent); color: var(--azul-dk); }
+.btn-secondary:hover { background: #D9A655; }
+.btn-ghost { background: transparent; color: var(--azul-dk); border: 1.5px solid var(--border); }
+.btn-ghost:hover { background: var(--paper); border-color: var(--azul); }
+
+.feedback-box { margin-top: 16px; padding: 16px 20px; border-radius: 6px; font-size: 14px; display: none; }
+.feedback-box.show { display: block; animation: slideIn 0.3s ease; }
+.feedback-box.success { background: var(--green); border-left: 4px solid var(--green-dk); color: var(--green-deep); }
+.feedback-box.warning { background: var(--amber); border-left: 4px solid var(--amber-dk); color: var(--amber-deep); }
+.feedback-box.info { background: var(--ltblue); border-left: 4px solid var(--azul); color: var(--azul-deep); }
+.feedback-box.danger { background: var(--red-bg); border-left: 4px solid var(--red-dk); color: var(--red-dk); }
+@keyframes slideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* EJERCICIO 1: ASIGNADOR DE ROLES */
+.assign-block {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 14px 0;
+}
+.assign-scenario {
+  background: var(--paper);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  padding: 12px 18px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.assign-scenario strong { color: var(--azul-dk); }
+.assign-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+@media (max-width: 700px) { .assign-options { grid-template-columns: 1fr 1fr; } }
+.assign-opt {
+  padding: 10px 8px;
+  background: var(--paper-warm);
+  border: 1.5px solid var(--border);
+  border-radius: 5px;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+  line-height: 1.3;
+}
+.assign-opt:hover { border-color: var(--accent); background: var(--paper); }
+.assign-opt.selected { background: var(--azul-dk); color: var(--white); border-color: var(--azul-dk); font-weight: 600; }
+.assign-opt.correct { background: var(--green-dk); color: var(--white); border-color: var(--green-dk); }
+.assign-opt.incorrect { background: var(--red-bg); color: var(--red-dk); border-color: var(--red-dk); opacity: 0.7; }
+.assign-feedback {
+  margin-top: 10px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  border-radius: 4px;
+  display: none;
+  line-height: 1.5;
+}
+.assign-feedback.show { display: block; }
+.assign-feedback.right { background: var(--green); color: var(--green-deep); border-left: 3px solid var(--green-dk); }
+.assign-feedback.wrong { background: var(--amber); color: var(--amber-deep); border-left: 3px solid var(--amber-dk); }
+
+/* EJERCICIO 2: MATRIZ RACI INTERACTIVA */
+.raci-builder {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px;
+  margin: 16px 0;
+  overflow-x: auto;
+}
+.raci-builder-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 700px;
+}
+.raci-builder-table thead th {
+  background: var(--azul-dk);
+  color: var(--white);
+  padding: 10px 8px;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.15);
+}
+.raci-builder-table thead th:first-child { text-align: left; padding-left: 14px; width: 32%; }
+.raci-builder-table tbody td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  vertical-align: middle;
+}
+.raci-builder-table tbody td:first-child {
+  text-align: left;
+  font-size: 12.5px;
+  color: var(--ink);
+  padding-left: 14px;
+  font-weight: 500;
+}
+.raci-builder-table tbody tr:nth-child(even) td { background: var(--paper-warm); }
+.raci-builder-table select {
+  width: 50px;
+  padding: 6px 4px;
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  background: var(--white);
+  color: var(--azul-dk);
+  cursor: pointer;
+}
+.raci-builder-table select:focus { outline: none; border-color: var(--accent); }
+.raci-builder-table select option { font-family: 'Fraunces', serif; font-weight: 700; }
+.raci-cell-input { position: relative; }
+.raci-cell-input.r select { background: var(--red-bg); color: var(--red-dk); border-color: var(--red-dk); }
+.raci-cell-input.a select { background: var(--ltblue); color: var(--azul-dk); border-color: var(--azul); }
+.raci-cell-input.c select { background: var(--paper); color: var(--accent-dk); border-color: var(--accent); }
+.raci-cell-input.i select { background: var(--green); color: var(--green-deep); border-color: var(--green-dk); }
+
+/* EJERCICIO 3: AUDITOR DE GOBERNANZA */
+.gov-audit-block {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin: 16px 0;
+}
+.gov-audit-pillar {
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--paper);
+}
+.gov-audit-pillar:last-child { border-bottom: none; padding-bottom: 0; }
+.gov-audit-pillar-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.gov-audit-pillar-num {
+  background: var(--azul-dk);
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border-radius: 3px;
+}
+.gov-audit-pillar-name {
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  letter-spacing: -0.015em;
+}
+.gov-question {
+  display: grid;
+  grid-template-columns: 22px 1fr 220px;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--paper);
+  font-size: 13.5px;
+}
+.gov-question:last-child { border-bottom: none; }
+@media (max-width: 700px) { .gov-question { grid-template-columns: 1fr; gap: 6px; } }
+.gov-question-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent-dk);
+  font-weight: 700;
+  text-align: center;
+}
+.gov-question-text { line-height: 1.5; color: var(--ink); }
+.gov-question-text strong { color: var(--azul-dk); }
+.gov-question-opts { display: flex; gap: 4px; }
+.gov-opt-btn {
+  flex: 1;
+  padding: 7px 6px;
+  background: var(--paper-warm);
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  letter-spacing: 0.04em;
+}
+.gov-opt-btn:hover { border-color: var(--accent); }
+.gov-opt-btn.selected.high { background: var(--green-dk); color: var(--white); border-color: var(--green-dk); }
+.gov-opt-btn.selected.mid { background: var(--accent); color: var(--azul-dk); border-color: var(--accent-dk); }
+.gov-opt-btn.selected.low { background: var(--red-dk); color: var(--white); border-color: var(--red-dk); }
+.gov-pillar-score {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--paper);
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.gov-pillar-score-bar {
+  flex: 1;
+  height: 7px;
+  background: var(--border);
+  border-radius: 4px;
+  margin: 0 12px;
+  overflow: hidden;
+  min-width: 90px;
+}
+.gov-pillar-score-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red-dk), var(--accent), var(--green-dk));
+  width: 0%;
+  transition: width 0.4s ease;
+}
+.gov-final-result {
+  margin-top: 24px;
+  padding: 24px 28px;
+  border-radius: 8px;
+  display: none;
+  color: var(--white);
+}
+.gov-final-result.show { display: block; animation: slideIn 0.4s ease; }
+.gov-final-result.high { background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-dk) 100%); border-left: 5px solid var(--accent); }
+.gov-final-result.mid { background: linear-gradient(135deg, var(--amber-deep) 0%, var(--accent-dk) 100%); border-left: 5px solid var(--white); }
+.gov-final-result.low { background: linear-gradient(135deg, var(--red-dk) 0%, #6F1E18 100%); border-left: 5px solid var(--accent); }
+.gov-final-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.gov-final-result.mid .gov-final-label { color: var(--white); }
+.gov-final-level {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: -0.015em;
+  margin-bottom: 12px;
+}
+.gov-final-narrative { font-size: 14.5px; line-height: 1.6; }
+
+/* FOOTER */
+.footer {
+  background: var(--azul-deep);
+  color: var(--ltblue);
+  padding: 56px 0 32px;
+  border-top: 4px solid var(--accent);
+}
+.footer-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+@media (max-width: 700px) { .footer-grid { grid-template-columns: 1fr; gap: 32px; } }
+.footer-brand-row { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.footer-logo { height: 56px; background: var(--white); padding: 8px 14px; border-radius: 6px; }
+.footer-brand-text { display: flex; flex-direction: column; }
+.footer-brand-name {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.footer-brand-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+.footer-desc { font-size: 13.5px; color: var(--ltblue); opacity: 0.85; line-height: 1.6; max-width: 360px; }
+.footer-section h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.footer-section ul { list-style: none; margin: 0; padding: 0; }
+.footer-section li { margin-bottom: 8px; }
+.footer-section a { color: var(--ltblue); text-decoration: none; font-size: 13.5px; transition: color 0.2s ease; }
+.footer-section a:hover { color: var(--accent); }
+.footer-bottom {
+  border-top: 1px solid rgba(213, 227, 240, 0.15);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--ltblue);
+  opacity: 0.7;
+}
+.footer-bottom a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.footer-bottom a:hover { text-decoration: underline; }
+
+::selection { background: var(--accent); color: var(--azul-dk); }
+
+@media (max-width: 700px) {
+  .hero { padding: 56px 24px 40px; }
+  .hero::before { font-size: 180px; top: 60px; }
+  .main { padding: 0 24px 60px; }
+  .section { margin-bottom: 56px; }
+  .callout, .concept, .note, .warn, .error { padding: 18px 20px; }
+  .exercise { padding: 24px 20px; }
+  .topbar-cta a:not(.primary) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-brand">
+      <img class="topbar-logo" id="topbar-logo" alt="IEFPI" />
+      <div class="topbar-text">
+        <span class="topbar-eyebrow">Diplomado 023-26 · M5 · U1</span>
+        <span class="topbar-title">Guía Interactiva 1.2 · Roles y gobernanza BI</span>
+      </div>
+    </div>
+    <div class="topbar-cta">
+      <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">iefpi.com.mx</a>
+      <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener" class="primary">Inscríbete</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Módulo 5 · Unidad 1 · Subtema 1.2</div>
+  <h1 class="hero-title">Roles y <em>gobernanza</em> de proyectos BI</h1>
+  <p class="hero-lead">
+    Cómo asignar los cuatro roles clave de un proyecto BI con una matriz RACI simplificada, y aplicar los cuatro pilares de gobernanza —acceso, calidad, actualización y versionado— sin sobre-burocratizar a una empresa mediana.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Docente titular</span>
+      <span class="hero-meta-value">Mtro. José Luis Flores Compadre</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Semana</span>
+      <span class="hero-meta-value">13 · 13 de agosto de 2026</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Caso conductor</span>
+      <span class="hero-meta-value">Brillaq Cosmetics</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Tiempo estimado</span>
+      <span class="hero-meta-value">90 min asíncrono + 120 min Sync</span>
+    </div>
+  </div>
+</section>
+
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <aside class="sidenav">
+    <div class="sidenav-title">En esta guía</div>
+    <ul class="sidenav-list" id="sidenav">
+      <li><a href="#detonadora" class="active">Pregunta detonadora</a></li>
+      <li><a href="#por-que">Por qué los proyectos fallan por roles</a></li>
+      <li><a href="#cuatro-roles">Los 4 roles clave</a></li>
+      <li><a href="#raci-letters">RACI · qué significa</a></li>
+      <li><a href="#raci-matrix">Matriz RACI · Brillaq</a></li>
+      <li><a href="#ejercicio-1">Ejercicio 1 · Asignador</a></li>
+      <li><a href="#ejercicio-2">Ejercicio 2 · Construye tu RACI</a></li>
+      <li><a href="#gobernanza">4 pilares de gobernanza</a></li>
+      <li><a href="#acceso">Pilar 1 · Acceso</a></li>
+      <li><a href="#calidad">Pilar 2 · Calidad</a></li>
+      <li><a href="#actualizacion">Pilar 3 · Actualización</a></li>
+      <li><a href="#versionado">Pilar 4 · Versionado</a></li>
+      <li><a href="#ejercicio-3">Ejercicio 3 · Auditor</a></li>
+      <li><a href="#errores">Errores comunes</a></li>
+      <li><a href="#sintesis">Síntesis</a></li>
+    </ul>
+  </aside>
+
+  <article>
+
+    <!-- DETONADORA -->
+    <section id="detonadora" class="section">
+      <div class="section-eyebrow">Punto de partida</div>
+      <h2 class="section-title">La pregunta detonadora</h2>
+      <div class="callout">
+        <div class="callout-title">Jueves 4:00 p.m. · Comité de seguimiento</div>
+        <p>Mes 5 del proyecto BI de Brillaq. El dashboard de margen por canal lleva tres semanas mostrando una cifra que el CFO sabe que es <strong>incorrecta</strong>. En el comité, alguien finalmente pregunta lo obvio:</p>
+        <p style="font-style: italic; color: var(--azul-dk); padding-left: 18px; border-left: 3px solid var(--accent); margin: 14px 0;">«¿Quién es <strong>responsable</strong> de la cifra de margen? ¿Quién la <strong>aprueba</strong> antes de que llegue al comité? ¿A quién le <strong>preguntamos</strong> cuando algo no cuadra?»</p>
+        <p>Silencio en la sala. Después del silencio, vienen las respuestas evasivas: <em>«bueno, eso lo lleva el área de Finanzas con el equipo BI»; «el sistema lo calcula automáticamente»; «yo creo que es del CFO porque él pidió el dashboard»</em>. Ninguna de las tres respuestas identifica a una persona con nombre y cargo. <strong>El proyecto BI tiene cinco meses y nadie sabe quién es dueño de la cifra que está mal.</strong></p>
+        <p>Esto no es un problema técnico. Es un problema de <strong>roles no asignados y gobernanza inexistente</strong> — los dos temas exactos de esta guía. <em>Si terminas este subtema sin saber exactamente quién es Responsible, Accountable, Consulted e Informed de cada artefacto de tu proyecto BI, los próximos cinco meses de tu carrera se parecerán al jueves a las 4 p.m. de Brillaq.</em></p>
+      </div>
+    </section>
+
+    <!-- POR QUÉ FALLAN POR ROLES -->
+    <section id="por-que" class="section">
+      <div class="section-eyebrow">1.2.1</div>
+      <h2 class="section-title">Por qué los proyectos BI fallan por gobernanza, no por tecnología</h2>
+
+      <p>Hay un sesgo profundo en el mundo BI: los analistas creen que los proyectos fallan por problemas técnicos (datos sucios, herramientas malas, modelos incorrectos). La evidencia es la contraria. Cuando se hace autopsia de proyectos BI cancelados, <strong>la primera causa documentada es siempre la misma</strong>:</p>
+
+      <div class="bignum">
+        <div class="bignum-label">Dato de mercado</div>
+        <div class="bignum-value">58%</div>
+        <div class="bignum-context">de los proyectos BI fallidos en empresas medianas mexicanas<br/>tienen como causa raíz documentada <em>«roles no asignados o gobernanza ausente»</em><br/>— Forrester · Estado del BI en Latinoamérica 2024</div>
+      </div>
+
+      <p>El 58% es una cifra incómoda porque <strong>la solución no es comprar tecnología</strong>. Es asignar responsabilidades con disciplina. Es exactamente lo que esta guía te entrena para hacer.</p>
+
+      <div class="concept">
+        <div class="callout-title">Las tres patologías de los roles ausentes</div>
+        <p><strong>(1) Ausencia de Accountable.</strong> No hay una sola persona que tenga el cuello en la línea por la calidad del dashboard. Cuando algo se rompe, todos miran a todos. La cifra no se corrige porque corregirla es trabajo de nadie.</p>
+        <p><strong>(2) Confusión Responsible vs Accountable.</strong> El analista BI que construye el dashboard cree que es responsable de los datos. En realidad, es responsable del artefacto técnico — los datos son responsabilidad del dueño de datos del negocio. Esta confusión termina con el analista BI cargando culpas que no le corresponden.</p>
+        <p><strong>(3) Demasiados Consulted, ningún Informed.</strong> El proyecto se entrampa porque cada cambio debe consultarse con seis personas, pero nadie reporta el avance al resto de la organización. Resultado: lentitud + falta de visibilidad simultáneas.</p>
+      </div>
+    </section>
+
+    <!-- 4 ROLES -->
+    <section id="cuatro-roles" class="section">
+      <div class="section-eyebrow">1.2.2</div>
+      <h2 class="section-title">Los cuatro roles clave de un proyecto BI</h2>
+      <p class="section-lead">Existen <strong>cuatro roles fundamentales</strong> que todo proyecto BI mediano debe tener nombrados desde el día uno. No tres. No cinco. Cuatro exactos, con nombre y cargo, en el Charter del proyecto.</p>
+
+      <div class="roles-grid">
+        <!-- ROLE 1: SPONSOR -->
+        <div class="role-card">
+          <div class="role-header sponsor">
+            <div class="role-icon-num">1</div>
+            <div class="role-name-block">
+              <span class="role-eyebrow">ROL EJECUTIVO</span>
+              <span class="role-name">Sponsor</span>
+            </div>
+          </div>
+          <div class="role-body">
+            <div class="role-section-title">¿Quién es?</div>
+            <div class="role-text">Directivo con autoridad presupuestaria que <strong>pide</strong> el proyecto, <strong>aprueba</strong> presupuesto y <strong>desbloquea</strong> obstáculos políticos. Típicamente CFO, COO, Director General o VP de área.</div>
+
+            <div class="role-section-title">¿Qué hace concretamente?</div>
+            <div class="role-text">Aprueba el Charter en kick-off. Asiste al comité de seguimiento quincenal. <strong>Defiende el proyecto frente a otros directivos cuando hay conflicto de prioridades.</strong> Decide cancelar o continuar.</div>
+
+            <div class="role-section-title">¿Qué NO hace?</div>
+            <div class="role-text">No define KPIs (eso es del dueño de datos). No revisa código (eso es del analista). No usa el dashboard cotidianamente (eso es del usuario final).</div>
+
+            <div class="role-meta-row">
+              <div class="role-meta-item"><span class="role-meta-label">Dedicación</span><span class="role-meta-value">2–4 h / mes</span></div>
+              <div class="role-meta-item"><span class="role-meta-label">Ej. Brillaq</span><span class="role-meta-value">CFO</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROLE 2: ANALISTA BI -->
+        <div class="role-card">
+          <div class="role-header analista">
+            <div class="role-icon-num">2</div>
+            <div class="role-name-block">
+              <span class="role-eyebrow">ROL TÉCNICO</span>
+              <span class="role-name">Analista BI</span>
+            </div>
+          </div>
+          <div class="role-body">
+            <div class="role-section-title">¿Quién es?</div>
+            <div class="role-text">Profesional que <strong>construye</strong> el dashboard. Maneja ETL, modelado dimensional, DAX/SQL, diseño de visualizaciones. Puede ser interno o consultor externo.</div>
+
+            <div class="role-section-title">¿Qué hace concretamente?</div>
+            <div class="role-text">Traduce los requerimientos de negocio a artefactos técnicos. <strong>Construye y mantiene el dashboard.</strong> Documenta el modelo. Resuelve incidencias técnicas. Capacita a usuarios finales.</div>
+
+            <div class="role-section-title">¿Qué NO hace?</div>
+            <div class="role-text">No define qué KPI medir (eso es del dueño de datos). No firma calidad de los datos de origen (no es su autoridad). No decide cancelar el proyecto (es del sponsor).</div>
+
+            <div class="role-meta-row">
+              <div class="role-meta-item"><span class="role-meta-label">Dedicación</span><span class="role-meta-value">60–100% FTE</span></div>
+              <div class="role-meta-item"><span class="role-meta-label">Ej. Brillaq</span><span class="role-meta-value">Mtro. JL Flores · BI Lead</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROLE 3: DUEÑO DE DATOS -->
+        <div class="role-card">
+          <div class="role-header dueno-datos">
+            <div class="role-icon-num">3</div>
+            <div class="role-name-block">
+              <span class="role-eyebrow">ROL DE NEGOCIO</span>
+              <span class="role-name">Dueño de datos · Data Owner</span>
+            </div>
+          </div>
+          <div class="role-body">
+            <div class="role-section-title">¿Quién es?</div>
+            <div class="role-text">Persona del <strong>negocio</strong> (no de TI ni de BI) responsable de la integridad y definición de un dominio de datos. <em>Es el rol más subestimado y el más crítico.</em> Típicamente gerente o director del área dueña del proceso.</div>
+
+            <div class="role-section-title">¿Qué hace concretamente?</div>
+            <div class="role-text"><strong>Firma definiciones</strong> de cada KPI (qué es "margen", qué se incluye y qué se excluye). Aprueba metodologías de cálculo. <strong>Responde por la calidad de los datos de su dominio.</strong> Autoriza cambios de definición.</div>
+
+            <div class="role-section-title">¿Qué NO hace?</div>
+            <div class="role-text">No construye dashboards (es del analista). No aprueba presupuesto (es del sponsor). No es necesariamente experto técnico — su valor es la autoridad sobre el dominio.</div>
+
+            <div class="role-meta-row">
+              <div class="role-meta-item"><span class="role-meta-label">Dedicación</span><span class="role-meta-value">4–8 h / mes</span></div>
+              <div class="role-meta-item"><span class="role-meta-label">Ej. Brillaq</span><span class="role-meta-value">Gte. Finanzas (margen)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROLE 4: USUARIO FINAL -->
+        <div class="role-card">
+          <div class="role-header usuario">
+            <div class="role-icon-num">4</div>
+            <div class="role-name-block">
+              <span class="role-eyebrow">ROL DE CONSUMO</span>
+              <span class="role-name">Usuario final</span>
+            </div>
+          </div>
+          <div class="role-body">
+            <div class="role-section-title">¿Quién es?</div>
+            <div class="role-text">Persona que <strong>usa el dashboard</strong> para tomar decisiones operativas o estratégicas. Pueden ser uno o varios, idealmente identificados por nombre y cargo. No es "el comité" en abstracto.</div>
+
+            <div class="role-section-title">¿Qué hace concretamente?</div>
+            <div class="role-text">Usa el dashboard semanal o mensualmente. <strong>Da feedback</strong> sobre lo que sirve y lo que no. Toma decisiones con base en lo que el dashboard muestra. Reporta incidencias de calidad observadas.</div>
+
+            <div class="role-section-title">¿Qué NO hace?</div>
+            <div class="role-text">No modifica el dashboard (es del analista). No cambia definiciones de KPIs (es del dueño de datos). Su feedback es input para iteraciones, no decisión final sobre cambios estructurales.</div>
+
+            <div class="role-meta-row">
+              <div class="role-meta-item"><span class="role-meta-label">Dedicación</span><span class="role-meta-value">Variable · semanal</span></div>
+              <div class="role-meta-item"><span class="role-meta-label">Ej. Brillaq</span><span class="role-meta-value">Director Comercial</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="warn">
+        <div class="callout-title">La confusión sponsor / dueño de datos</div>
+        <p>El error más común en empresas medianas mexicanas: <strong>asumir que el sponsor es también el dueño de datos</strong>. El CFO que pidió el dashboard no necesariamente es el dueño del dato "margen" — puede ser que ese dueño sea el Gerente de Finanzas o el Contralor. <em>El sponsor abre las puertas; el dueño de datos firma definiciones.</em> Son responsabilidades fundamentalmente distintas, y conflictar los dos roles en una sola persona suele resultar en cuellos de botella políticos cuando la persona no tiene tiempo para ambos.</p>
+      </div>
+    </section>
+
+    <!-- RACI LETTERS -->
+    <section id="raci-letters" class="section">
+      <div class="section-eyebrow">1.2.3</div>
+      <h2 class="section-title">La matriz RACI · cuatro letras que evitan crisis</h2>
+      <p class="section-lead">Una vez identificados los cuatro roles, falta especificar <strong>qué hace cada uno en cada actividad del proyecto</strong>. Eso es lo que hace una matriz RACI: para cada actividad, asigna una sola de las cuatro letras a cada rol.</p>
+
+      <div class="raci-letters">
+        <div class="raci-letter-card r">
+          <div class="raci-letter-big">R</div>
+          <div class="raci-letter-name">Responsible</div>
+          <div class="raci-letter-desc">Quien <strong>ejecuta</strong> la tarea. Puede haber varios.</div>
+        </div>
+        <div class="raci-letter-card a">
+          <div class="raci-letter-big">A</div>
+          <div class="raci-letter-name">Accountable</div>
+          <div class="raci-letter-desc">Quien <strong>responde</strong> por el resultado. Solo uno por actividad.</div>
+        </div>
+        <div class="raci-letter-card c">
+          <div class="raci-letter-big">C</div>
+          <div class="raci-letter-name">Consulted</div>
+          <div class="raci-letter-desc">Quien aporta criterio <strong>antes</strong> de decidir. Comunicación bidireccional.</div>
+        </div>
+        <div class="raci-letter-card i">
+          <div class="raci-letter-big">I</div>
+          <div class="raci-letter-name">Informed</div>
+          <div class="raci-letter-desc">Quien recibe el resultado <strong>después</strong>. Comunicación unidireccional.</div>
+        </div>
+      </div>
+
+      <div class="concept">
+        <div class="callout-title">Las tres reglas críticas de una matriz RACI bien construida</div>
+        <p><strong>Regla 1 · Un solo Accountable por fila.</strong> Si una actividad tiene dos Accountables, en la práctica no tiene ninguno. Cuando algo se rompe, ambos miran al otro. <em>Si crees que dos personas comparten accountability, una de las dos es realmente Responsible — fuerza la decisión.</em></p>
+        <p><strong>Regla 2 · Al menos un Responsible por fila.</strong> Una actividad sin Responsible es una actividad que nadie ejecuta. Aparecerá como atrasada y nadie sabrá por qué.</p>
+        <p><strong>Regla 3 · No más de 2 Consulted por fila.</strong> Cada Consulted agrega ciclos de feedback. Si una decisión requiere consultar a 5 personas, la decisión no se va a tomar en menos de dos semanas. <em>Si tienes muchos Consulted, probablemente algunos deberían ser Informed.</em></p>
+      </div>
+    </section>
+
+    <!-- MATRIZ RACI ESTÁTICA (BRILLAQ) -->
+    <section id="raci-matrix" class="section">
+      <div class="section-eyebrow">1.2.4 · Caso aplicado</div>
+      <h2 class="section-title">Matriz RACI canónica · dashboard de margen Brillaq</h2>
+      <p>Esta es la matriz RACI real que el proyecto BI de Brillaq usa. <strong>Doce filas, cuatro columnas, una letra por celda</strong>. Es el documento que se firma en el kick-off y se revisa cada vez que se incorpora una nueva actividad al proyecto.</p>
+
+      <div class="raci-matrix-wrap">
+        <div class="raci-matrix-title">RACI · Proyecto dashboard de margen por canal · Brillaq Cosmetics</div>
+        <table class="raci-matrix">
+          <thead>
+            <tr>
+              <th>Actividad</th>
+              <th>Sponsor<br/><span style="font-weight:400; font-size:10px; opacity:0.8;">CFO</span></th>
+              <th>Analista BI<br/><span style="font-weight:400; font-size:10px; opacity:0.8;">JL Flores</span></th>
+              <th>Dueño Datos<br/><span style="font-weight:400; font-size:10px; opacity:0.8;">Gte. Finanzas</span></th>
+              <th>Usuario Final<br/><span style="font-weight:400; font-size:10px; opacity:0.8;">Dir. Comercial</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Aprobar Charter del proyecto</td>
+              <td class="raci-cell-a">A</td>
+              <td class="raci-cell-r">R</td>
+              <td class="raci-cell-c">C</td>
+              <td class="raci-cell-i">I</td>
+            </tr>
+            <tr>
+              <td>Definir el KPI "margen por canal"</td>
+              <td class="raci-cell-i">I</td>
+              <td class="raci-cell-c">C</td>
+              <td class="raci-cell-a">A</td>
+              <td class="raci-cell-c">C</td>
+            </tr>
+            <tr>
+              <td>Aprobar fuente de datos (ERP)</td>
+              <td class="raci-cell-i">I</td>
+              <td class="raci-cell-r">R</td>
+              <td class="raci-cell-a">A</td>
+              <td class="raci-cell-i">I</td>
+            </tr>
+            <tr>
+              <td>Construir modelo dimensional</td>
+              <td class="raci-cell-i">I</td>
+              <td class="raci-cell-a">A</td>
+              <td class="raci-cell-c">C</td>
+              <td class="raci-cell-i">I</td>
+            </tr>
+            <tr>
+              <td>Desarrollar medidas DAX</td>
+              <td class="raci-cell-i">I</td>
+              <td class="raci-cell-a">A</td>
+              <td class="raci-cell-c">C</td>
+              <td class="raci-cell-i">I</td>
+            </tr>
+            <tr>
+              <td>Validar cálculo del margen</td>
+              <td class="raci-cell-i">I</td>
+              <td class="raci-cell-r">R</td>
+              <td class="raci-cell-a">A</td>
+              <td class="raci-cell-c">C</td>
+            </tr>
+            <tr>
+              <td>Diseñar visualizaciones</td>
+              <td class="raci-cell-i">I</td>
+              <td class="raci-cell-a">A</td>
+              <td class="raci-cell-i">I</td>
+              <td class="raci-cell-c">C</td>
+            </tr>
+            <tr>
+              <td>Decidir paleta y branding</td>
+              <td class="raci-cell-c">C</td>
+              <td class="raci-cell-a">A</td>
+              <td class="raci-cell-i">I</td>
+              <td class="raci-cell-c">C</td>
+            </tr>
+            <tr>
+              <td>Capacitar usuarios finales</td>
+              <td class="raci-cell-i">I</td>
+              <td class="raci-cell-a">A</td>
+              <td class="raci-cell-i">I</td>
+              <td class="raci-cell-r">R</td>
+            </tr>
+            <tr>
+              <td>Aprobar publicación en producción</td>
+              <td class="raci-cell-a">A</td>
+              <td class="raci-cell-r">R</td>
+              <td class="raci-cell-c">C</td>
+              <td class="raci-cell-c">C</td>
+            </tr>
+            <tr>
+              <td>Reportar incidencias de calidad</td>
+              <td class="raci-cell-i">I</td>
+              <td class="raci-cell-a">A</td>
+              <td class="raci-cell-c">C</td>
+              <td class="raci-cell-r">R</td>
+            </tr>
+            <tr>
+              <td>Cancelar o continuar proyecto</td>
+              <td class="raci-cell-a">A</td>
+              <td class="raci-cell-c">C</td>
+              <td class="raci-cell-c">C</td>
+              <td class="raci-cell-i">I</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <div class="callout-title">Tres patrones que esta matriz revela</div>
+        <p><strong>(1) El sponsor casi siempre es A o I.</strong> Es Accountable solo de las decisiones presupuestarias y de continuidad (filas 1, 10, 12). En el resto está Informed. <em>Esto protege su tiempo y mantiene la cadena clara.</em></p>
+        <p><strong>(2) El dueño de datos es A en las decisiones de definición.</strong> Filas 2, 3, 6 — definir KPI, aprobar fuente, validar cálculo. <em>Esa es la accountability que muchas organizaciones olvidan asignar.</em></p>
+        <p><strong>(3) El usuario final es R en capacitación y reporte de incidencias.</strong> No es pasivo; tiene ejecución sobre dos actividades críticas. <em>Si tu usuario final solo es I en toda la matriz, el dashboard se va a usar mal.</em></p>
+      </div>
+    </section>
+
+    <!-- EJERCICIO 1: ASIGNADOR DE ROLES -->
+    <section id="ejercicio-1" class="section">
+      <div class="exercise">
+        <div class="exercise-num">Ejercicio práctico 1 · 12 min</div>
+        <h3 class="exercise-title">Asignador de roles · ¿quién hace qué?</h3>
+        <div class="exercise-instructions">
+          <strong>Instrucciones:</strong> Para cada escenario, identifica cuál de los cuatro roles debe hacerse cargo. Esto entrena la distinción entre Sponsor, Analista, Dueño de Datos y Usuario Final. <strong>No hay puntos por consultar — confía en tu criterio y ajusta con el feedback.</strong>
+        </div>
+
+        <div id="assign-block"></div>
+
+        <div class="exercise-actions">
+          <button class="btn btn-ghost" onclick="resetAssign()">Reiniciar</button>
+        </div>
+
+        <div class="feedback-box info" id="assign-score"></div>
+      </div>
+    </section>
+
+    <!-- EJERCICIO 2: CONSTRUYE TU RACI -->
+    <section id="ejercicio-2" class="section">
+      <div class="exercise">
+        <div class="exercise-num">Ejercicio práctico 2 · 25 min</div>
+        <h3 class="exercise-title">Construye tu propia matriz RACI</h3>
+        <div class="exercise-instructions">
+          <strong>Instrucciones:</strong> Para cada actividad de un proyecto BI ficticio, selecciona una letra (R, A, C o I) para cada uno de los cuatro roles. El sistema validará al final si cumples las tres reglas críticas: <strong>(1) un solo Accountable por fila, (2) al menos un Responsible por fila, (3) máximo 2 Consulted por fila</strong>. Puedes cargar la matriz canónica de Brillaq como referencia.
+        </div>
+
+        <div class="raci-builder">
+          <table class="raci-builder-table" id="raci-builder-table">
+            <thead>
+              <tr>
+                <th>Actividad</th>
+                <th>Sponsor</th>
+                <th>Analista BI</th>
+                <th>Dueño Datos</th>
+                <th>Usuario Final</th>
+              </tr>
+            </thead>
+            <tbody id="raci-builder-body"></tbody>
+          </table>
+        </div>
+
+        <div class="exercise-actions">
+          <button class="btn btn-primary" onclick="auditRaci()">Auditar mi matriz</button>
+          <button class="btn btn-secondary" onclick="loadRaciBrillaq()">Cargar Brillaq</button>
+          <button class="btn btn-secondary" onclick="exportRaci()">Exportar CSV</button>
+          <button class="btn btn-ghost" onclick="clearRaci()">Limpiar</button>
+        </div>
+
+        <div class="feedback-box info" id="raci-feedback"></div>
+      </div>
+    </section>
+
+    <!-- 4 PILARES GOBERNANZA -->
+    <section id="gobernanza" class="section">
+      <div class="section-eyebrow">1.2.5</div>
+      <h2 class="section-title">Los cuatro pilares de gobernanza de datos BI</h2>
+      <p class="section-lead">Asignar roles es necesario pero no suficiente. Faltan las <strong>reglas operativas</strong> que esos roles ejecutan. La gobernanza de datos para BI mediano se organiza en cuatro pilares — ni más ni menos.</p>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-num">PILAR 1</div>
+          <div class="pillar-name">Acceso</div>
+          <div class="pillar-question">¿Quién puede ver qué?</div>
+          <div class="pillar-text">Define perfiles de acceso por <strong>row-level security</strong> y por dashboard. Sin esto, todos ven todo o nadie ve nada.</div>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">PILAR 2</div>
+          <div class="pillar-name">Calidad</div>
+          <div class="pillar-question">¿En qué cifras podemos confiar?</div>
+          <div class="pillar-text">Define <strong>SLA de calidad</strong>: precisión, completitud, oportunidad. Si falla, el dueño de datos responde.</div>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">PILAR 3</div>
+          <div class="pillar-name">Actualización</div>
+          <div class="pillar-question">¿Cada cuándo refresca?</div>
+          <div class="pillar-text">Define <strong>frecuencia de refresh</strong> y ventana de procesamiento. Cuando falla, hay alerta y protocolo.</div>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">PILAR 4</div>
+          <div class="pillar-name">Versionado</div>
+          <div class="pillar-question">¿Qué cambió y desde cuándo?</div>
+          <div class="pillar-text">Define <strong>control de versiones</strong> del modelo, DAX y dashboards. Sin esto, no hay forma de auditar cambios históricos.</div>
+        </div>
+      </div>
+
+      <div class="warn">
+        <div class="callout-title">El minimalismo deliberado de cuatro pilares</div>
+        <p>Las grandes organizaciones tienen marcos de gobernanza con 12 o 15 dimensiones (DAMA-DMBOK, DCAM). Para una empresa mediana mexicana <strong>eso es sobre-burocratización letal</strong>: el equipo no tiene capacidad operativa para sostenerlo. La regla pragmática es: <em>cuatro pilares bien implementados son mejor que doce documentados pero inaplicados</em>. Si dominas estos cuatro, ya estás en el percentil superior del BI mexicano de empresas medianas.</p>
+      </div>
+    </section>
+
+    <!-- PILAR 1: ACCESO -->
+    <section id="acceso" class="section">
+      <div class="section-eyebrow">Pilar 1</div>
+      <h2 class="section-title">Acceso · quién puede ver qué</h2>
+
+      <p>El error más común en empresas medianas es uno de los dos extremos: <strong>(a)</strong> todo el mundo tiene acceso a todo (incluyendo nóminas y márgenes confidenciales), o <strong>(b)</strong> nadie tiene acceso a nada y cada consulta requiere mandar un correo al área de TI. Ambos extremos son fracasos de gobernanza.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th style="width: 24%">Nivel de acceso</th><th style="width: 36%">Qué incluye</th><th>Quién lo aprueba</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lectura pública</strong></td>
+              <td>Dashboards de KPIs agregados sin desglose por persona o cliente individual</td>
+              <td>Por defecto · sin aprobación adicional</td>
+            </tr>
+            <tr>
+              <td><strong>Lectura restringida</strong></td>
+              <td>Dashboards con desglose por área, canal, región. Sin datos personales identificables.</td>
+              <td>Dueño de datos del dominio</td>
+            </tr>
+            <tr>
+              <td><strong>Lectura confidencial</strong></td>
+              <td>Datos con desglose por persona, cliente, proveedor. Nóminas. Costos detallados.</td>
+              <td>Sponsor + dueño de datos</td>
+            </tr>
+            <tr>
+              <td><strong>Edición / publicación</strong></td>
+              <td>Capacidad de modificar el modelo, DAX, dashboards o publicar versiones nuevas</td>
+              <td>Sponsor + comité de gobernanza</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="concept">
+        <div class="callout-title">Row-Level Security en Power BI · principio operativo</div>
+        <p>Power BI permite <strong>filtrar datos por usuario</strong> sin duplicar el dashboard. El gerente regional Centro ve solo sus datos; el gerente Norte ve solo los suyos; el VP Comercial ve todo. Una sola fuente de verdad, múltiples vistas. <strong>Si tu proyecto BI no usa RLS, no es BI mediano profesional — es BI de un solo usuario.</strong></p>
+      </div>
+    </section>
+
+    <!-- PILAR 2: CALIDAD -->
+    <section id="calidad" class="section">
+      <div class="section-eyebrow">Pilar 2</div>
+      <h2 class="section-title">Calidad · en qué cifras podemos confiar</h2>
+
+      <p>La calidad no es una característica binaria («los datos son buenos» / «los datos son malos»). Es un <strong>conjunto de dimensiones medibles</strong> con un SLA explícito para cada una. Para BI mediano, cuatro dimensiones son suficientes:</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Dimensión</th><th>Definición</th><th>Métrica</th><th>SLA típico</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Precisión</strong></td>
+              <td>Las cifras del dashboard coinciden con la fuente</td>
+              <td>% de cifras validadas vs muestra aleatoria</td>
+              <td>≥ 99.5%</td>
+            </tr>
+            <tr>
+              <td><strong>Completitud</strong></td>
+              <td>No hay registros faltantes ni campos nulos críticos</td>
+              <td>% campos críticos no nulos</td>
+              <td>≥ 98%</td>
+            </tr>
+            <tr>
+              <td><strong>Oportunidad</strong></td>
+              <td>Los datos llegan a tiempo según la frecuencia</td>
+              <td>% refreshes que cumplen ventana</td>
+              <td>≥ 95%</td>
+            </tr>
+            <tr>
+              <td><strong>Consistencia</strong></td>
+              <td>El mismo concepto da la misma cifra en distintos dashboards</td>
+              <td>Validación cruzada trimestral</td>
+              <td>100% en KPIs corporativos</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="error">
+        <div class="callout-title">El antipatrón del «dato basura, dashboard basura»</div>
+        <p>Un dashboard con visualizaciones impecables sobre datos sucios <strong>es peor que no tener dashboard</strong>. Genera la ilusión de gestión basada en datos cuando en realidad acelera decisiones equivocadas. Si la calidad de la fuente es deficiente, el primer entregable del proyecto BI debe ser <em>arreglar la fuente</em>, no construir un dashboard que pinte de bonito esa basura.</p>
+      </div>
+    </section>
+
+    <!-- PILAR 3: ACTUALIZACIÓN -->
+    <section id="actualizacion" class="section">
+      <div class="section-eyebrow">Pilar 3</div>
+      <h2 class="section-title">Actualización · cada cuándo refresca</h2>
+
+      <p>La frecuencia de actualización es una <strong>decisión de negocio, no técnica</strong>. Refrescar cada 5 minutos cuando el usuario decide semanalmente es despilfarro. Refrescar mensualmente cuando el usuario necesita ver diariamente es ineptitud.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Frecuencia</th><th>Cuándo usar</th><th>Costo relativo</th><th>Riesgo principal</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tiempo real / streaming</strong></td>
+              <td>Operaciones críticas: trading, monitoreo de planta, ciberseguridad</td>
+              <td>Alto</td>
+              <td>Sobre-ingeniería para casos que no lo requieren</td>
+            </tr>
+            <tr>
+              <td><strong>Cada hora</strong></td>
+              <td>Operaciones intra-día: e-commerce activo, soporte 24/7</td>
+              <td>Medio-alto</td>
+              <td>Carga sobre el sistema fuente</td>
+            </tr>
+            <tr>
+              <td><strong>Diario · overnight</strong></td>
+              <td>Mayoría de KPIs operativos: ventas, inventario, soporte</td>
+              <td>Medio</td>
+              <td>Ninguno — es el default razonable</td>
+            </tr>
+            <tr>
+              <td><strong>Semanal</strong></td>
+              <td>KPIs de gestión que se revisan en comités semanales: margen, NPS</td>
+              <td>Bajo</td>
+              <td>Decisiones tomadas con datos de 6 días atrás</td>
+            </tr>
+            <tr>
+              <td><strong>Mensual</strong></td>
+              <td>KPIs estratégicos de planeación: cohortes, retención, ROI</td>
+              <td>Muy bajo</td>
+              <td>Detección tardía de tendencias</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <div class="callout-title">La pregunta que define la frecuencia</div>
+        <p>Para decidir la frecuencia correcta, haz una sola pregunta al usuario final: <em>«si los datos llegan con un día de retraso, ¿pierdes la oportunidad de actuar?»</em>. Si la respuesta es <strong>sí</strong>, necesitas refresh diario o más frecuente. Si la respuesta es <strong>no</strong>, refresh semanal es suficiente. <em>La mayoría de proyectos BI medianos sobre-invierten en frecuencia.</em></p>
+      </div>
+    </section>
+
+    <!-- PILAR 4: VERSIONADO -->
+    <section id="versionado" class="section">
+      <div class="section-eyebrow">Pilar 4</div>
+      <h2 class="section-title">Versionado · qué cambió y desde cuándo</h2>
+
+      <p>Sin versionado, <strong>no hay auditoría posible</strong>. Cuando el CFO pregunta «¿por qué la cifra de margen del mes pasado no coincide con la que vi entonces?», la única respuesta es <em>«alguien debió cambiar algo en el modelo, pero no sabemos qué ni cuándo»</em>. Es la conversación que cancela proyectos BI.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Artefacto a versionar</th><th>Herramienta práctica</th><th>Frecuencia de versión</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Modelo dimensional / esquema</strong></td>
+              <td>Git con archivos <code>.bim</code> exportados</td>
+              <td>Cada cambio estructural · semanal mínimo</td>
+            </tr>
+            <tr>
+              <td><strong>Medidas DAX</strong></td>
+              <td>Repositorio de DAX canónicos en archivo de texto + Git</td>
+              <td>Cada nueva medida o ajuste</td>
+            </tr>
+            <tr>
+              <td><strong>Dashboards · archivos PBIX</strong></td>
+              <td>Carpeta versionada en Drive / SharePoint + naming convention</td>
+              <td>Cada release a producción</td>
+            </tr>
+            <tr>
+              <td><strong>Diccionario de KPIs y definiciones</strong></td>
+              <td>Documento markdown versionado + ADR de cambios</td>
+              <td>Cada cambio de definición</td>
+            </tr>
+            <tr>
+              <td><strong>Scripts ETL / Power Query</strong></td>
+              <td>Código fuente en Git con commits descriptivos</td>
+              <td>Cada cambio funcional</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="concept">
+        <div class="callout-title">El naming convention que evita el caos</div>
+        <p>Una convención simple pero poderosa para nombres de archivos PBIX y exports:</p>
+        <p style="font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--cream); padding: 12px 16px; border-radius: 4px; color: var(--azul-deep);">[proyecto]_[dashboard]_v[mayor].[menor]_[YYYYMMDD]_[autor].pbix</p>
+        <p>Ejemplo: <code>brillaq_margen_canal_v2.3_20260813_jlflores.pbix</code>. Cuando alguien pregunta «¿qué versión es la del último comité?», la respuesta es <em>«la v2.3 del 13 de agosto, autor JL Flores»</em>. Sin ambigüedad.</p>
+      </div>
+    </section>
+
+    <!-- EJERCICIO 3: AUDITOR DE GOBERNANZA -->
+    <section id="ejercicio-3" class="section">
+      <div class="exercise">
+        <div class="exercise-num">Ejercicio práctico 3 · 18 min</div>
+        <h3 class="exercise-title">Auditor de madurez de gobernanza BI</h3>
+        <div class="exercise-instructions">
+          <strong>Instrucciones:</strong> Responde las 12 preguntas (3 por pilar) sobre la organización donde trabajas — o sobre Brillaq si no aplica. Cada pregunta tiene tres opciones: <strong>SÍ</strong> (alto), <strong>PARCIAL</strong> (medio), <strong>NO</strong> (bajo). El sistema calculará tu puntaje por pilar y un veredicto de madurez global. <em>Es la herramienta que un BI Lead lleva al sponsor el primer día del proyecto.</em>
+        </div>
+
+        <div class="gov-audit-block" id="gov-audit-block"></div>
+
+        <div class="exercise-actions">
+          <button class="btn btn-primary" onclick="calcGovAudit()">Calcular madurez global</button>
+          <button class="btn btn-ghost" onclick="resetGovAudit()">Reiniciar</button>
+        </div>
+
+        <div class="gov-final-result" id="gov-final-result"></div>
+      </div>
+    </section>
+
+    <!-- ERRORES -->
+    <section id="errores" class="section">
+      <div class="section-eyebrow">1.2.6</div>
+      <h2 class="section-title">Errores comunes en roles y gobernanza</h2>
+
+      <div class="error">
+        <div class="callout-title">Construir antes de asignar roles</div>
+        <p>El error más caro: empezar a construir el dashboard y, en el mes 4, descubrir que nadie aprobó las definiciones de KPIs. Para entonces ya hay cinco semanas de trabajo encima de definiciones que el dueño de datos no acepta. <strong>La matriz RACI se firma antes de la primera línea de DAX, no después.</strong></p>
+      </div>
+
+      <div class="error">
+        <div class="callout-title">Asumir que el sponsor es dueño de datos</div>
+        <p>El CFO pide el dashboard de margen y todos asumen que el CFO también define qué es «margen». Pero el dueño operativo del concepto puede ser el Contralor o el Gerente de Finanzas. <em>Si esa distinción no se hace explícita, las definiciones se discuten en los pasillos en lugar de ser aprobadas formalmente.</em></p>
+      </div>
+
+      <div class="error">
+        <div class="callout-title">Gobernanza copy-paste de DAMA-DMBOK</div>
+        <p>Implementar un marco de 12 dimensiones de gobernanza en una empresa mediana es la receta para que el equipo BI dedique más tiempo a llenar plantillas que a construir valor. <strong>Cuatro pilares bien aplicados &gt; doce documentados pero ignorados.</strong></p>
+      </div>
+
+      <div class="error">
+        <div class="callout-title">Olvidar el versionado hasta el primer incidente</div>
+        <p>El versionado se vuelve crítico el día que alguien pregunta «¿por qué la cifra cambió?». Si no se implementó desde el día uno, no hay forma de reconstruir historia retroactivamente. <em>Es la única práctica de gobernanza que no se puede recuperar después.</em></p>
+      </div>
+
+      <div class="error">
+        <div class="callout-title">Más Consulted que Responsible</div>
+        <p>Cuando una matriz RACI tiene más Cs que Rs por fila, el proyecto se va a entrampar. Cada decisión requiere consensos de mucha gente, nadie ejecuta. <strong>Si tienes 4 Cs y 1 R, probablemente 2 de los Cs deberían ser Is.</strong></p>
+      </div>
+    </section>
+
+    <!-- SÍNTESIS -->
+    <section id="sintesis" class="section">
+      <div class="section-eyebrow">1.2.7</div>
+      <h2 class="section-title">Síntesis del subtema 1.2</h2>
+      <p>Un analista BI Semi-Senior maduro <strong>asigna roles antes de construir</strong>. Identifica los cuatro roles canónicos (sponsor, analista, dueño de datos, usuario final) con nombre y cargo, no con áreas abstractas. Construye una matriz RACI con las tres reglas críticas: un solo Accountable, al menos un Responsible, máximo dos Consulted por fila. Aplica los cuatro pilares mínimos de gobernanza —acceso, calidad, actualización, versionado— sin importar marcos enterprise inaplicables. Y sabe que <strong>el versionado se implementa el día uno, no el día del primer incidente</strong>.</p>
+
+      <div class="callout">
+        <div class="callout-title">La promesa del subtema</div>
+        <p>Si dominas los cuatro roles, la matriz RACI con sus tres reglas críticas y los cuatro pilares de gobernanza, <strong>te conviertes en el analista que el sponsor invita a la siguiente conversación de presupuesto</strong>. La diferencia entre proyectos BI que duran 5 meses y proyectos que duran 5 años no es la tecnología — es la disciplina de roles y gobernanza. <em>Y en términos salariales mexicanos 2026, esa disciplina marca la frontera entre BI Analyst Semi-Senior (USD 30-45K) y BI Lead (USD 60-90K).</em></p>
+      </div>
+    </section>
+
+  </article>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-row">
+          <img class="footer-logo" id="footer-logo" alt="IEFPI" />
+          <div class="footer-brand-text">
+            <span class="footer-brand-name">IEFPI · Grupo Avance</span>
+            <span class="footer-brand-tag">Instituto en Educación y Formación Profesional Integral</span>
+          </div>
+        </div>
+        <p class="footer-desc">Esta guía interactiva forma parte del Diplomado 023-26 en Storytelling y Visualización de Datos con IA y Power BI. Recurso producido bajo identidad institucional IEFPI.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Diplomado</h4>
+        <ul>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Inscríbete a la 2ª gen</a></li>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Calendario académico</a></li>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Plan de estudios</a></li>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Claustro docente</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">www.iefpi.com.mx</a></li>
+          <li>WhatsApp: 55 31 19 83 55</li>
+          <li>Tel: 55 90 39 28 15</li>
+          <li>Torrente 62, Álvaro Obregón, CDMX</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>
+        Recurso instruccional · Módulo 5 · Unidad 1 · Subtema 1.2<br/>
+        Docente titular: Mtro. José Luis Flores Compadre · Semana 13 · 13 agosto 2026
+      </div>
+      <div>
+        Diplomado 023-26 · 2ª Generación 2026<br/>
+        © Instituto en Educación y Formación Profesional Integral · <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">iefpi.com.mx</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const IEFPI_LOGO = "data:image/jpeg;base64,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";
+document.getElementById('topbar-logo').src = IEFPI_LOGO;
+document.getElementById('footer-logo').src = IEFPI_LOGO;
+
+// Sidenav active on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.sidenav-list a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const id = entry.target.id;
+      const link = document.querySelector(`.sidenav-list a[href="#${id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+sections.forEach(s => observer.observe(s));
+
+// ═══════════════════════════════════════════════════════════════
+// EJERCICIO 1: ASIGNADOR DE ROLES
+// ═══════════════════════════════════════════════════════════════
+const ASSIGN_SCENARIOS = [
+  {
+    scenario: '<strong>El CFO no aceptó la cifra de margen del último comité.</strong> Hay que reunirse con alguien para acordar exactamente cuál es la fórmula correcta de «margen» y firmarla por escrito.',
+    correct: 'dueno-datos',
+    explain: 'Definir el concepto de "margen" y firmarlo es responsabilidad del <strong>Dueño de Datos</strong> (típicamente Gerente de Finanzas o Contralor). El analista BI puede aportar criterio técnico, pero la autoridad sobre el dominio es del negocio.'
+  },
+  {
+    scenario: '<strong>Han pasado 6 semanas y el proyecto está atorado en revisar permisos con IT.</strong> Hay que escalarlo políticamente para destrabarlo y reasignar prioridad organizacional.',
+    correct: 'sponsor',
+    explain: 'Desbloquear obstáculos políticos y reasignar prioridad organizacional es función del <strong>Sponsor</strong>. Es exactamente para esto que el sponsor existe — tiene autoridad presupuestaria y política para mover otras áreas.'
+  },
+  {
+    scenario: '<strong>El dashboard muestra un mensaje de error en el cálculo de margen los lunes en la mañana.</strong> Hay que diagnosticar el problema técnico, identificar la causa raíz y aplicar el fix en producción.',
+    correct: 'analista',
+    explain: 'Diagnóstico técnico, identificación de causa raíz y fix en producción son responsabilidades del <strong>Analista BI</strong>. Es trabajo técnico que requiere conocimiento del modelo y los pipelines.'
+  },
+  {
+    scenario: '<strong>El director comercial reporta en el comité que el filtro de "región" del dashboard a veces no se aplica correctamente.</strong> Hace falta alguien que documente formalmente la incidencia y la pase al equipo BI.',
+    correct: 'usuario',
+    explain: 'Reportar incidencias observadas en el uso cotidiano es responsabilidad del <strong>Usuario Final</strong>. El analista BI no observa el dashboard en uso real — el usuario sí, y por eso es R en reporte de incidencias.'
+  },
+  {
+    scenario: '<strong>Se necesita decidir si el dashboard incluye o no las devoluciones en el cálculo del margen neto.</strong> Es una decisión de metodología de cálculo que afecta cómo se ve la cifra en el comité.',
+    correct: 'dueno-datos',
+    explain: 'Decisiones de metodología de cálculo —qué se incluye, qué se excluye— son del <strong>Dueño de Datos</strong>. Es definición conceptual del dominio, no construcción técnica del dashboard.'
+  },
+  {
+    scenario: '<strong>El proyecto BI lleva 8 meses y ha consumido el 70% del presupuesto sin tener el dashboard en producción.</strong> Alguien tiene que decidir si se cancela, se reduce alcance o se inyecta más presupuesto.',
+    correct: 'sponsor',
+    explain: 'Decisiones de continuidad, cancelación o reasignación presupuestaria son siempre del <strong>Sponsor</strong>. Es la decisión final de la fila «cancelar o continuar» de toda matriz RACI.'
+  },
+  {
+    scenario: '<strong>Hay que capacitar a 12 vendedores en el nuevo dashboard antes del cierre de mes.</strong> Necesitan saber qué muestra cada gráfico y cómo interpretar las cifras de margen.',
+    correct: 'analista',
+    explain: 'Capacitar usuarios finales sobre cómo usar el dashboard es <strong>R del Analista BI</strong>. Tiene el conocimiento técnico para explicar qué muestra cada elemento. El usuario final coordina logística, pero el contenido es técnico.'
+  },
+  {
+    scenario: '<strong>El equipo BI propone un cambio en el modelo dimensional que afectará 3 dashboards existentes.</strong> Antes de implementar, hay que recibir input sobre el impacto operativo del cambio.',
+    correct: 'usuario',
+    explain: 'Recibir input sobre impacto operativo es exactamente el rol de <strong>Consulted del Usuario Final</strong>. Su criterio es necesario porque conoce el impacto cotidiano del cambio mejor que nadie.'
+  }
+];
+
+function renderAssign() {
+  const container = document.getElementById('assign-block');
+  container.innerHTML = ASSIGN_SCENARIOS.map((s, idx) => `
+    <div class="assign-block">
+      <div class="assign-scenario"><strong>Escenario ${idx + 1}:</strong> ${s.scenario}</div>
+      <div class="assign-options">
+        <button class="assign-opt" data-idx="${idx}" data-role="sponsor" onclick="pickAssign(${idx}, 'sponsor', this)">Sponsor</button>
+        <button class="assign-opt" data-idx="${idx}" data-role="analista" onclick="pickAssign(${idx}, 'analista', this)">Analista BI</button>
+        <button class="assign-opt" data-idx="${idx}" data-role="dueno-datos" onclick="pickAssign(${idx}, 'dueno-datos', this)">Dueño de Datos</button>
+        <button class="assign-opt" data-idx="${idx}" data-role="usuario" onclick="pickAssign(${idx}, 'usuario', this)">Usuario Final</button>
+      </div>
+      <div class="assign-feedback" id="assign-fb-${idx}"></div>
+    </div>
+  `).join('');
+}
+
+const assignAnswers = new Array(ASSIGN_SCENARIOS.length).fill(null);
+
+function pickAssign(idx, role, btn) {
+  // Si ya respondió, no permitir cambiar
+  if (assignAnswers[idx] !== null) return;
+
+  assignAnswers[idx] = role;
+  const correct = ASSIGN_SCENARIOS[idx].correct;
+  const allBtns = document.querySelectorAll(`.assign-opt[data-idx="${idx}"]`);
+
+  // marcar la respuesta del usuario y la correcta
+  allBtns.forEach(b => {
+    if (b.dataset.role === correct) b.classList.add('correct');
+    else if (b === btn && role !== correct) b.classList.add('incorrect');
+    b.style.pointerEvents = 'none';
+  });
+
+  const fb = document.getElementById(`assign-fb-${idx}`);
+  if (role === correct) {
+    fb.className = 'assign-feedback show right';
+    fb.innerHTML = `<strong>✓ Correcto.</strong> ${ASSIGN_SCENARIOS[idx].explain}`;
+  } else {
+    fb.className = 'assign-feedback show wrong';
+    fb.innerHTML = `<strong>✗ No es la mejor opción.</strong> ${ASSIGN_SCENARIOS[idx].explain}`;
+  }
+
+  // Actualizar score
+  updateAssignScore();
+}
+
+function updateAssignScore() {
+  const answered = assignAnswers.filter(a => a !== null).length;
+  const correct = assignAnswers.filter((a, i) => a === ASSIGN_SCENARIOS[i].correct).length;
+  const total = ASSIGN_SCENARIOS.length;
+  const scoreBox = document.getElementById('assign-score');
+
+  if (answered === 0) {
+    scoreBox.classList.remove('show');
+    return;
+  }
+
+  scoreBox.classList.add('show');
+  scoreBox.className = 'feedback-box show';
+
+  if (answered < total) {
+    scoreBox.classList.add('info');
+    scoreBox.innerHTML = `<strong>Progreso · ${answered}/${total} respondidas · ${correct} aciertos.</strong> Continúa con los escenarios restantes.`;
+    return;
+  }
+
+  // Todos respondidos
+  if (correct === total) {
+    scoreBox.classList.add('success');
+    scoreBox.innerHTML = `<strong>✓ ${correct}/${total} aciertos · perfecto.</strong> Distinguir entre los cuatro roles sin titubear es la habilidad clave de un BI Lead frente al comité directivo. Esta es la calidad de criterio que se gana presupuestos en organizaciones medianas mexicanas.`;
+  } else if (correct >= 6) {
+    scoreBox.classList.add('info');
+    scoreBox.innerHTML = `<strong>${correct}/${total} aciertos · sólido.</strong> Tu criterio para distinguir roles está bien orientado. Los pocos errores son zonas grises clásicas — revisa la explicación de cada escenario para afinar el ojo.`;
+  } else if (correct >= 4) {
+    scoreBox.classList.add('warning');
+    scoreBox.innerHTML = `<strong>${correct}/${total} aciertos · área de mejora.</strong> Vuelve a las cards de los 4 roles y relee con atención «qué hace» y «qué NO hace» de cada uno. La distinción crítica es entre <em>Sponsor</em> (decide presupuesto) y <em>Dueño de Datos</em> (firma definiciones), y entre <em>Analista BI</em> (construye) y <em>Usuario Final</em> (consume y reporta).`;
+  } else {
+    scoreBox.classList.add('danger');
+    scoreBox.innerHTML = `<strong>${correct}/${total} aciertos · necesitas regresar al material.</strong> Relee la sección de los 4 roles antes de seguir. La diferencia entre roles no es teórica — es exactamente lo que produce o evita el silencio del jueves 4 p.m. en el comité de Brillaq.`;
+  }
+}
+
+function resetAssign() {
+  assignAnswers.fill(null);
+  renderAssign();
+  document.getElementById('assign-score').classList.remove('show');
+}
+
+renderAssign();
+
+// ═══════════════════════════════════════════════════════════════
+// EJERCICIO 2: CONSTRUYE TU RACI
+// ═══════════════════════════════════════════════════════════════
+const RACI_ACTIVITIES = [
+  'Aprobar Charter del proyecto',
+  'Definir KPIs y métricas',
+  'Aprobar fuente de datos',
+  'Construir el modelo dimensional',
+  'Desarrollar medidas DAX',
+  'Validar cálculos contra fuente',
+  'Diseñar visualizaciones',
+  'Capacitar usuarios finales',
+  'Aprobar publicación a producción',
+  'Reportar incidencias de calidad',
+];
+
+const RACI_BRILLAQ = {
+  0: ['A', 'R', 'C', 'I'],
+  1: ['I', 'C', 'A', 'C'],
+  2: ['I', 'R', 'A', 'I'],
+  3: ['I', 'A', 'C', 'I'],
+  4: ['I', 'A', 'C', 'I'],
+  5: ['I', 'R', 'A', 'C'],
+  6: ['I', 'A', 'I', 'C'],
+  7: ['I', 'A', 'I', 'R'],
+  8: ['A', 'R', 'C', 'C'],
+  9: ['I', 'A', 'C', 'R'],
+};
+
+function renderRaciBuilder() {
+  const tbody = document.getElementById('raci-builder-body');
+  tbody.innerHTML = RACI_ACTIVITIES.map((act, idx) => `
+    <tr>
+      <td>${act}</td>
+      ${[0,1,2,3].map(roleIdx => `
+        <td>
+          <div class="raci-cell-input" id="raci-cell-${idx}-${roleIdx}">
+            <select data-row="${idx}" data-role="${roleIdx}" onchange="updateRaciCell(${idx}, ${roleIdx}, this)">
+              <option value="">·</option>
+              <option value="R">R</option>
+              <option value="A">A</option>
+              <option value="C">C</option>
+              <option value="I">I</option>
+            </select>
+          </div>
+        </td>
+      `).join('')}
+    </tr>
+  `).join('');
+}
+
+function updateRaciCell(row, roleIdx, sel) {
+  const cell = document.getElementById(`raci-cell-${row}-${roleIdx}`);
+  cell.className = 'raci-cell-input';
+  if (sel.value) cell.classList.add(sel.value.toLowerCase());
+}
+
+function loadRaciBrillaq() {
+  Object.entries(RACI_BRILLAQ).forEach(([row, letters]) => {
+    letters.forEach((letter, roleIdx) => {
+      const sel = document.querySelector(`select[data-row="${row}"][data-role="${roleIdx}"]`);
+      if (sel) {
+        sel.value = letter;
+        updateRaciCell(parseInt(row), roleIdx, sel);
+      }
+    });
+  });
+  const fb = document.getElementById('raci-feedback');
+  fb.className = 'feedback-box info show';
+  fb.innerHTML = '<strong>✓ Matriz Brillaq cargada.</strong> Esta es la matriz RACI canónica del proyecto dashboard de margen. Cada fila tiene exactamente un Accountable, al menos un Responsible y máximo 2 Consulted. Úsala como referencia y prueba a auditar.';
+}
+
+function clearRaci() {
+  document.querySelectorAll('#raci-builder-table select').forEach(sel => {
+    sel.value = '';
+    const row = sel.dataset.row;
+    const roleIdx = sel.dataset.role;
+    document.getElementById(`raci-cell-${row}-${roleIdx}`).className = 'raci-cell-input';
+  });
+  document.getElementById('raci-feedback').classList.remove('show');
+}
+
+function auditRaci() {
+  const fb = document.getElementById('raci-feedback');
+  fb.className = 'feedback-box show';
+
+  const violations = [];
+  const compliant = [];
+  let totalRows = 0, validRows = 0;
+
+  RACI_ACTIVITIES.forEach((act, idx) => {
+    const letters = [0,1,2,3].map(r => {
+      const sel = document.querySelector(`select[data-row="${idx}"][data-role="${r}"]`);
+      return sel ? sel.value : '';
+    });
+
+    const hasAny = letters.some(l => l);
+    if (!hasAny) return; // fila vacía no cuenta
+    totalRows++;
+
+    const accountables = letters.filter(l => l === 'A').length;
+    const responsibles = letters.filter(l => l === 'R').length;
+    const consulteds = letters.filter(l => l === 'C').length;
+
+    const rowIssues = [];
+    if (accountables === 0) rowIssues.push('sin Accountable');
+    if (accountables > 1) rowIssues.push(`${accountables} Accountables (debe ser 1)`);
+    if (responsibles === 0 && accountables === 0) rowIssues.push('sin Responsible');
+    if (consulteds > 2) rowIssues.push(`${consulteds} Consulted (máx 2)`);
+
+    if (rowIssues.length > 0) {
+      violations.push(`<strong>Fila ${idx + 1} (${act}):</strong> ${rowIssues.join(', ')}.`);
+    } else {
+      validRows++;
+    }
+  });
+
+  if (totalRows === 0) {
+    fb.classList.add('warning');
+    fb.innerHTML = '<strong>Matriz vacía.</strong> Llena al menos una fila con letras R/A/C/I antes de auditar. Puedes cargar la matriz Brillaq como referencia.';
+    return;
+  }
+
+  if (totalRows < 5) {
+    fb.classList.add('warning');
+    fb.innerHTML = `<strong>Matriz parcial (${totalRows}/10 filas con letras).</strong> Una matriz RACI defendible cubre al menos 5 actividades del proyecto. Continúa llenando antes de auditar.`;
+    return;
+  }
+
+  let detail = '';
+  if (violations.length > 0) detail += '<ul style="margin-top:10px; margin-left:18px;">' + violations.map(v => `<li style="color: var(--red-dk);">✗ ${v}</li>`).join('') + '</ul>';
+
+  if (violations.length === 0) {
+    fb.classList.add('success');
+    fb.innerHTML = `<strong>✓ Matriz RACI defendible (${validRows}/${totalRows} filas válidas).</strong> Cumples las tres reglas críticas: un solo Accountable por fila, al menos un Responsible, máximo dos Consulted. Esta matriz puede firmarse en el kick-off del proyecto.`;
+  } else if (violations.length <= 2) {
+    fb.classList.add('info');
+    fb.innerHTML = `<strong>Matriz mayormente correcta (${validRows}/${totalRows} filas válidas).</strong> Hay pocas violaciones pero deben corregirse antes de firmar. Revisa las observaciones abajo.` + detail;
+  } else {
+    fb.classList.add('warning');
+    fb.innerHTML = `<strong>Matriz con problemas estructurales (${violations.length} violaciones en ${totalRows} filas).</strong> Recuerda las tres reglas: <em>(1) un solo A, (2) al menos un R, (3) máximo 2 C</em>.` + detail;
+  }
+}
+
+function exportRaci() {
+  const headers = ['Actividad', 'Sponsor', 'Analista BI', 'Dueño Datos', 'Usuario Final'];
+  const rows = RACI_ACTIVITIES.map((act, idx) => {
+    const letters = [0,1,2,3].map(r => {
+      const sel = document.querySelector(`select[data-row="${idx}"][data-role="${r}"]`);
+      return sel ? sel.value : '';
+    });
+    return [act, ...letters];
+  });
+
+  const csv = [headers, ...rows].map(row =>
+    row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')
+  ).join('\n');
+
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `matriz_RACI_BI_${new Date().toISOString().slice(0,10)}.csv`;
+  link.click();
+
+  const fb = document.getElementById('raci-feedback');
+  fb.className = 'feedback-box success show';
+  fb.innerHTML = `<strong>✓ Matriz exportada.</strong> Descargaste <code>matriz_RACI_BI_${new Date().toISOString().slice(0,10)}.csv</code>. Ábrelo en Excel o Google Sheets, complétalo con los nombres reales de tu organización y fírmalo en la próxima reunión de kick-off.`;
+}
+
+renderRaciBuilder();
+
+// ═══════════════════════════════════════════════════════════════
+// EJERCICIO 3: AUDITOR DE GOBERNANZA (4 pilares × 3 preguntas)
+// ═══════════════════════════════════════════════════════════════
+const GOV_PILLARS = [
+  {
+    num: '1',
+    name: 'Acceso',
+    questions: [
+      '¿Existen perfiles de acceso documentados por dashboard (qué rol ve qué)?',
+      '¿Se usa Row-Level Security o equivalente para filtrar datos por usuario?',
+      '¿Hay un proceso formal de aprobación para nuevos accesos sensibles?',
+    ],
+  },
+  {
+    num: '2',
+    name: 'Calidad',
+    questions: [
+      '¿Hay un SLA explícito de precisión, completitud y oportunidad de datos?',
+      '¿Se valida periódicamente la calidad contra muestra aleatoria?',
+      '¿El dueño de datos firma los reportes de calidad mensualmente?',
+    ],
+  },
+  {
+    num: '3',
+    name: 'Actualización',
+    questions: [
+      '¿Está documentada la frecuencia de refresh por dashboard?',
+      '¿Hay protocolo de alerta cuando un refresh falla?',
+      '¿La frecuencia coincide con la cadencia de decisión del usuario final?',
+    ],
+  },
+  {
+    num: '4',
+    name: 'Versionado',
+    questions: [
+      '¿Los archivos PBIX / DAX están en un repositorio versionado?',
+      '¿Existe un naming convention que indique versión y fecha?',
+      '¿Se registran ADRs (decisiones de arquitectura) cuando hay cambios de modelo?',
+    ],
+  },
+];
+
+function renderGovAudit() {
+  const container = document.getElementById('gov-audit-block');
+  container.innerHTML = GOV_PILLARS.map((p, pIdx) => `
+    <div class="gov-audit-pillar">
+      <div class="gov-audit-pillar-header">
+        <span class="gov-audit-pillar-num">PILAR ${p.num}</span>
+        <span class="gov-audit-pillar-name">${p.name}</span>
+      </div>
+      ${p.questions.map((q, qIdx) => `
+        <div class="gov-question">
+          <div class="gov-question-num">${pIdx + 1}.${qIdx + 1}</div>
+          <div class="gov-question-text">${q}</div>
+          <div class="gov-question-opts">
+            <button class="gov-opt-btn" data-p="${pIdx}" data-q="${qIdx}" data-v="3" onclick="pickGovOpt(${pIdx}, ${qIdx}, 3, this)">SÍ</button>
+            <button class="gov-opt-btn" data-p="${pIdx}" data-q="${qIdx}" data-v="2" onclick="pickGovOpt(${pIdx}, ${qIdx}, 2, this)">PARCIAL</button>
+            <button class="gov-opt-btn" data-p="${pIdx}" data-q="${qIdx}" data-v="1" onclick="pickGovOpt(${pIdx}, ${qIdx}, 1, this)">NO</button>
+          </div>
+        </div>
+      `).join('')}
+      <div class="gov-pillar-score">
+        <span>Pilar ${p.num} · ${p.name}</span>
+        <div class="gov-pillar-score-bar"><div class="gov-pillar-score-fill" id="gov-fill-${pIdx}"></div></div>
+        <span><span id="gov-score-${pIdx}">0</span> / 9</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+const govAnswers = GOV_PILLARS.map(p => new Array(p.questions.length).fill(null));
+
+function pickGovOpt(pIdx, qIdx, value, btn) {
+  govAnswers[pIdx][qIdx] = value;
+
+  // marca visualmente
+  const allBtns = document.querySelectorAll(`.gov-opt-btn[data-p="${pIdx}"][data-q="${qIdx}"]`);
+  allBtns.forEach(b => {
+    b.classList.remove('selected', 'high', 'mid', 'low');
+  });
+  btn.classList.add('selected');
+  if (value === 3) btn.classList.add('high');
+  else if (value === 2) btn.classList.add('mid');
+  else btn.classList.add('low');
+
+  // actualizar score del pilar
+  const total = govAnswers[pIdx].reduce((a, b) => a + (b || 0), 0);
+  document.getElementById(`gov-score-${pIdx}`).textContent = total;
+  document.getElementById(`gov-fill-${pIdx}`).style.width = `${(total / 9) * 100}%`;
+}
+
+function calcGovAudit() {
+  const result = document.getElementById('gov-final-result');
+  // verificar que todas las preguntas estén respondidas
+  const total = govAnswers.flat().filter(v => v !== null).length;
+  const totalQ = 12;
+
+  if (total < totalQ) {
+    result.className = 'gov-final-result show mid';
+    result.innerHTML = `
+      <div class="gov-final-label">Faltan respuestas</div>
+      <div class="gov-final-level">Responde las 12 preguntas</div>
+      <div class="gov-final-narrative">Llevas ${total}/${totalQ} respondidas. El diagnóstico requiere las 12 respuestas para producir un veredicto confiable.</div>
+    `;
+    return;
+  }
+
+  const grandTotal = govAnswers.flat().reduce((a, b) => a + b, 0);
+  // max = 36, min = 12
+
+  const pillarScores = govAnswers.map(p => p.reduce((a, b) => a + b, 0));
+  const weakest = pillarScores.indexOf(Math.min(...pillarScores));
+  const strongest = pillarScores.indexOf(Math.max(...pillarScores));
+
+  let level, levelName, narrative;
+  if (grandTotal >= 30) {
+    level = 'high';
+    levelName = 'Gobernanza madura · top 10% del mercado mexicano';
+    narrative = `Tu organización tiene una gobernanza BI de nivel ejemplar (${grandTotal}/36). El pilar más fuerte es <strong>${GOV_PILLARS[strongest].name}</strong> y el de mayor margen de mejora es <strong>${GOV_PILLARS[weakest].name}</strong> con ${pillarScores[weakest]}/9. <em>El siguiente paso es no perder esta madurez — la gobernanza se sostiene con disciplina continua, no se mantiene por inercia.</em>`;
+  } else if (grandTotal >= 22) {
+    level = 'mid';
+    levelName = 'Gobernanza funcional · zona intermedia';
+    narrative = `Tu organización tiene gobernanza BI funcional (${grandTotal}/36) — suficiente para sostener proyectos medianos pero con brechas claras. El pilar más débil es <strong>${GOV_PILLARS[weakest].name}</strong> (${pillarScores[weakest]}/9), donde debes concentrar el esfuerzo de los próximos 90 días. <em>El salto a gobernanza madura requiere típicamente 6–12 meses de disciplina sostenida en el pilar débil.</em>`;
+  } else {
+    level = 'low';
+    levelName = 'Gobernanza emergente · alto riesgo de fracaso';
+    narrative = `Tu organización tiene gobernanza BI insuficiente (${grandTotal}/36). Esto es exactamente el escenario donde se materializa el 58% de fracasos por gobernanza ausente. El pilar más crítico es <strong>${GOV_PILLARS[weakest].name}</strong> con apenas ${pillarScores[weakest]}/9. <em>No empieces nuevos dashboards hasta cerrar al menos las brechas más urgentes — construir más sobre una base débil multiplica el problema.</em>`;
+  }
+
+  result.className = `gov-final-result show ${level}`;
+  result.innerHTML = `
+    <div class="gov-final-label">Madurez global de gobernanza</div>
+    <div class="gov-final-level">${levelName}</div>
+    <div class="gov-final-narrative">${narrative}<br/><br/><strong>Puntajes por pilar:</strong> Acceso ${pillarScores[0]}/9 · Calidad ${pillarScores[1]}/9 · Actualización ${pillarScores[2]}/9 · Versionado ${pillarScores[3]}/9.</div>
+  `;
+}
+
+function resetGovAudit() {
+  govAnswers.forEach(p => p.fill(null));
+  document.querySelectorAll('.gov-opt-btn').forEach(b => b.classList.remove('selected', 'high', 'mid', 'low'));
+  GOV_PILLARS.forEach((p, pIdx) => {
+    document.getElementById(`gov-score-${pIdx}`).textContent = '0';
+    document.getElementById(`gov-fill-${pIdx}`).style.width = '0%';
+  });
+  document.getElementById('gov-final-result').classList.remove('show');
+}
+
+renderGovAudit();
+</script>
+
+</body>
+</html>
